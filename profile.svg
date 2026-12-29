@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <clipPath id="circle">
+      <circle cx="100" cy="100" r="100"/>
+    </clipPath>
+    <linearGradient id="lime" x1="0" y1="0" x2=".9" y2="1">
+      <stop stop-color="#9cf962"/>
+      <stop offset="1" stop-color="#deff96"/>
+    </linearGradient>
+    <linearGradient id="leaf" x1=".25" y1=".75" x2="1" y2=".1">
+      <stop stop-color="#5dd450"/>
+      <stop offset="1" stop-color="#94e25a"/>
+    </linearGradient>
+    <linearGradient id="emerald" x1=".06" y1=".1" x2=".8" y2=".86">
+      <stop stop-color="#008747"/>
+      <stop offset=".65" stop-color="#00bd69"/>
+      <stop offset="1" stop-color="#00c46d"/>
+    </linearGradient>
+  </defs>
+  <g clip-path="url(#circle)">
+    <path fill="url(#lime)" d="M0 0h200v200H0z"/>
+    <path fill="url(#leaf)" d="M0 0h180c-47 37-32 66-16 96 28 52-17 101-69 75-38-19-47 12-95 9Z"/>
+    <path fill="url(#emerald)" d="M0 0h149c-20 29-57 24-65 66-7 37-35 76-84 77Z"/>
+  </g>
+</svg>
