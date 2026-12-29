@@ -14,7 +14,7 @@
   --ink: #083c29;
   --paper: #fff;
   --sub: #36664c;
-  --line: #dbe8df;
+  --line: #749e88;
   --accent: var(--brand);
   --faint: #76937f;
   --mono: "Plex Mono", monospace;
@@ -23,10 +23,11 @@
   scroll-behavior: smooth;
 }
 :root.dark {
+  --brand: #00bd69;
   --ink: #edfff0;
   --paper: #051e15;
   --sub: #a9d1b3;
-  --line: #284d36;
+  --line: #528a6b;
   --accent: #8cff86;
   --faint: #83a38e;
   color-scheme: dark;
@@ -52,7 +53,7 @@ a, button { transition: color .16s }
 a:hover, button:hover { color: var(--accent) }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }
 svg { display: block; fill: currentColor }
-.frame { width: min(87%, 1272px); margin-inline: auto }
+.frame { width: min(87%, 1056px); margin-inline: auto }
 .section-head, .views, .game-heading, .viewer-tools {
   display: flex;
   align-items: center;
@@ -108,29 +109,29 @@ svg { display: block; fill: currentColor }
   display: grid;
   justify-items: center;
   text-align: center;
-  padding-block: clamp(5.5rem, 12vh, 8rem) clamp(4rem, 10vh, 8rem);
+  padding-block: clamp(3rem, 4vw, 3.75rem) clamp(2.25rem, 3.5vw, 3.25rem);
 }
 #about {
   display: grid;
-  grid-template-columns: 1fr 2fr .55fr;
+  grid-template-columns: 1fr 2.6fr auto;
   gap: var(--gap);
-  align-items: start;
+  align-items: center;
   border-block: 1px solid var(--line);
-  padding-block: clamp(2.5rem, 4.25vw, 4.5rem);
-  margin-bottom: clamp(2.5rem, 4.25vw, 4.5rem);
+  padding-block: clamp(1.125rem, 2vw, 1.625rem);
+  margin-bottom: clamp(1rem, 1.65vw, 1.5rem);
   scroll-margin-top: 2rem;
 }
 #bio {
   font-size: clamp(1rem, .88rem + .32vw, 1.1875rem);
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.55;
   letter-spacing: -.015em;
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 #bio p + p { margin-top: 1em }
 .profile {
   place-self: center end;
-  width: clamp(96px, 10vw, 152px);
+  width: clamp(72px, 7vw, 92px);
   height: auto;
   aspect-ratio: 1;
   object-fit: cover;
@@ -146,13 +147,13 @@ h1 {
   overflow-wrap: anywhere;
 }
 #games { scroll-margin-top: 2rem }
-.section-head { margin-bottom: 1rem }
+.section-head { margin-bottom: .75rem }
 h2 { font-size: clamp(1.375rem, 1.15rem + .52vw, 1.75rem); letter-spacing: -.045em; font-weight: 610 }
 .views { margin-right: -12px }
 .views [aria-pressed=true] { color: var(--brand) }
 .views svg { width: 18px }
 .views [aria-pressed=false]:not(:hover) { color: var(--faint) }
-.grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 42px var(--gap) }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px var(--gap) }
 .project { display: block; text-align: left; width: 100% }
 .cover {
   display: block;
@@ -164,9 +165,9 @@ h2 { font-size: clamp(1.375rem, 1.15rem + .52vw, 1.75rem); letter-spacing: -.045
 .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .35s ease-out }
 .project:is(:hover,:focus-visible) img, #gallery button:is(:hover,:focus-visible) img { transform: scale(1.045) }
 .summary { display: flex; align-items: center; justify-content: space-between; gap: 12px }
-.grid .summary { margin-top: 1rem }
+.grid .summary { margin-top: .75rem }
 .title { font-size: 1.3125rem; letter-spacing: -.035em; font-weight: 610 }
-.metadata { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin-top: .6rem }
+.metadata { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .75rem; margin-top: .4rem }
 .status {
   font-size: .8125rem;
   font-weight: 600;
@@ -178,12 +179,12 @@ h2 { font-size: clamp(1.375rem, 1.15rem + .52vw, 1.75rem); letter-spacing: -.045
 .genre { font: 400 .875rem/1.6 var(--mono); color: var(--sub) }
 .description {
   display: block;
-  margin-top: .75rem;
+  margin-top: .5rem;
   font-weight: 400;
   font-size: .95rem;
   line-height: 1.6;
   color: var(--ink);
-  text-wrap: pretty;
+  text-wrap: balance;
 }
 .open { width: 21px; flex: none; transition: transform .2s }
 .project:hover .open { transform: translateX(3px) }
@@ -202,8 +203,8 @@ footer {
   grid-template-columns: 1fr auto;
   align-items: center;
   gap: 1rem;
-  margin-top: clamp(4rem, 8vw, 8rem);
-  padding-block: 2rem;
+  margin-top: clamp(2rem, 3vw, 3rem);
+  padding-block: 1.25rem;
   border-top: 1px solid var(--line);
   font-size: .9375rem;
   color: var(--sub);
@@ -224,12 +225,10 @@ body:has(#detail:not([hidden])) .appearance { max-width: 1080px }
 #banner {
   display: block;
   width: 100%;
-  aspect-ratio: 2.55;
-  object-fit: cover;
-  object-position: 50% 60%;
+  height: auto;
   border-radius: 6px;
 }
-#screenshots { margin-top: clamp(2rem, 4vw, 3.5rem) }
+#screenshots { margin-top: clamp(1.5rem, 2.5vw, 2rem) }
 #gallery { margin-top: 1.25rem; row-gap: var(--gap) }
 #gallery button { width: 100%; cursor: zoom-in }
 
@@ -250,20 +249,16 @@ html:has(dialog[open]) { overflow: hidden }
 #close { position: absolute; right: 0 }
 #full-shot { width: 100%; max-height: calc(94dvh - 4rem); object-fit: contain; display: block }
 [hidden] { display: none }
-@media (min-width: 741px) and (max-width: 960px) {
-  .grid .metadata { flex-direction: column; align-items: flex-start }
-}
 @media (max-width: 740px) {
   .frame { width: 89% }
   footer:has(#contact[hidden]) { grid-template-columns: 1fr; justify-items: center }
   .credit { grid-area: 2 / 1 / 3 / -1; justify-self: center }
-  .intro { padding-block: 5rem 4rem }
-  #about { grid-template-columns: 1fr auto; row-gap: 1rem; align-items: center; padding-block: 1.75rem 2rem }
-  .profile { grid-area: 1 / 2; width: 76px }
-  #bio { grid-column: 1 / -1 }
-  .grid { grid-template-columns: 1fr; gap: 2.25rem }
+  .intro { padding-block: 4rem 2rem }
+  #about { grid-template-columns: 1fr auto; row-gap: .4rem; padding-block: 1.25rem }
+  .profile { grid-area: 1 / 2 / 3 / 3; width: clamp(60px, 16vw, 76px) }
+  #bio { font-size: .95rem; text-wrap: pretty }
+  .grid { grid-template-columns: 1fr; gap: 1.75rem }
   .section-head { margin-bottom: .625rem }
-  .grid .summary { margin-top: .75rem }
   .views { gap: 0 }
   .title { font-size: 1.2rem }
   .genre { font-size: .8125rem }
@@ -271,13 +266,13 @@ html:has(dialog[open]) { overflow: hidden }
   .list .summary { align-self: center }
   .list .game-info { grid-column: 1 / -1; margin-top: .5rem }
   .game-heading { margin-block: .75rem 1.5rem; gap: .5rem }
-  #banner { aspect-ratio: 16/9 }
 }
 @media (prefers-reduced-motion: reduce) {
   :root { scroll-behavior: auto }
   * { transition: none !important }
 }
 @media (min-width: 741px) {
+  #gallery:has(:nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)) }
   footer:has(#contact:not([hidden])) { grid-template-columns: 1fr auto 1fr }
-  h1 { font-size: min(8vw, clamp(5rem, 12vh, 7rem)) }
+  h1 { font-size: min(8vw, 5.5rem) }
 }

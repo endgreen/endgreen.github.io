@@ -29,14 +29,12 @@ if (portfolio.email) {
   $('#contact').href = 'mailto:' + portfolio.email;
 }
 
-function theme(dark) {
-  root.classList.toggle('dark', dark);
-  $('#theme').setAttribute('aria-pressed', String(dark));
-}
-try { theme(localStorage.getItem('greenend.dark') === 'true'); } catch {}
-$('#theme').onclick = () => {
-  theme(!root.classList.contains('dark'));
-  try { localStorage.setItem('greenend.dark', root.classList.contains('dark')); } catch {}
+const themeButton = $('#theme');
+themeButton.setAttribute('aria-pressed', root.classList.contains('dark'));
+themeButton.onclick = () => {
+  const dark = root.classList.toggle('dark');
+  themeButton.setAttribute('aria-pressed', dark);
+  try { localStorage.setItem('greenend.dark', dark); } catch {}
 };
 
 function showInfo(container, game) {

@@ -1,11 +1,16 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>greenend</title>
   <meta name="description" content="greenend’s game development portfolio. Browse projects, screenshots and release links.">
   <link rel="icon" href="data:,">
+  <script>
+    try {
+      if (localStorage.getItem('greenend.dark') === 'false') document.documentElement.classList.remove('dark');
+    } catch {}
+  </script>
   <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
   <script src="portfolio.js" defer></script>
@@ -13,7 +18,7 @@
 </head>
 <body id="top">
   <div class="frame appearance">
-    <button id="theme" aria-label="Dark mode" aria-pressed="false"></button>
+    <button id="theme" aria-label="Dark mode" aria-pressed="true"></button>
   </div>
   <main id="home" class="frame">
     <div class="intro">
