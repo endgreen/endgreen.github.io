@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>greenend</title>
+  <meta name="description" content="greenend’s game development portfolio. Browse projects, screenshots and release links.">
+  <link rel="icon" href="data:,">
+  <link rel="preload" href="fonts/sora.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+  <script src="page.js" defer></script>
+</head>
+<body id="top">
+  <div class="frame appearance">
+    <button id="theme" aria-label="Dark mode" aria-pressed="false"></button>
+  </div>
+  <main id="home" class="frame">
+    <div class="intro">
+      <h1>Hi, I’m <span id="name"></span>.</h1>
+    </div>
+    <section id="about" aria-labelledby="about-title">
+      <h2 id="about-title">About me</h2>
+      <div id="bio"></div>
+      <img class="profile" src="profile.svg" width="144" height="144" alt="Greenend’s profile picture">
+    </section>
+    <section id="games" aria-labelledby="games-title">
+      <div class="section-head">
+        <h2 id="games-title">Selected games</h2>
+        <div class="views" role="group" aria-label="Game layout">
+          <button aria-label="Grid view" aria-pressed="true" data-view="grid">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 0h7.5v7.5H0zM10.5 0H18v7.5h-7.5zM0 10.5h7.5V18H0zM10.5 10.5H18V18h-7.5z"/></svg>
+          </button>
+          <button aria-label="List view" aria-pressed="false" data-view="list">
+            <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M0 1h18v2.5H0zm0 6.75h18v2.5H0zM0 14.5h18V17H0z"/></svg>
+          </button>
+        </div>
+      </div>
+      <div id="collection" class="grid"></div>
+    </section>
+  </main>
+  <main id="detail" class="frame" hidden>
+    <a class="back" href="./index.html#games">← All games</a>
+    <div class="game-heading">
+      <div>
+        <h1 id="game-title"></h1>
+        <div class="game-info"></div>
+      </div>
+      <div id="stores"></div>
+    </div>
+    <img id="banner" alt="">
+    <section id="screenshots" aria-labelledby="shots-title">
+      <h2 id="shots-title">Screenshots</h2>
+      <div id="gallery" class="grid"></div>
+    </section>
+  </main>
+  <footer class="frame">
+    <span id="copyright"></span>
+    <p class="credit">with ♥︎ from <span id="taper">Mexico, and my desk, and Godot, and ChatGPT, and my PC, and...</span></p>
+    <a id="contact" hidden>Contact ↗</a>
+  </footer>
+  <dialog id="viewer" aria-label="Screenshot viewer">
+    <div class="viewer-tools">
+      <button id="prev" aria-label="Previous screenshot">←</button>
+      <span id="counter" aria-live="polite"></span>
+      <button id="next" aria-label="Next screenshot">→</button>
+      <button id="close" aria-label="Close" autofocus>
+        <svg width="22" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M3 17L17 3" stroke="currentColor" stroke-width="2"/></svg>
+      </button>
+    </div>
+    <img id="full-shot" alt="">
+  </dialog>
+</body>
+</html>
